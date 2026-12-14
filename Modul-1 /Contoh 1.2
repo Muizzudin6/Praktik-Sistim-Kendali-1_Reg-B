@@ -1,0 +1,18 @@
+>> % Contoh 1.2 
+>> % p(t) = t^3 + 2t + 6
+>>  % a) Ubahlah polynomial simbolik menjadi matriks polinomial
+>> % b) Ubah Kembali matriks polynomial menjadi polynomial simbolik
+>> syms t
+>> sym = t^3+2*t+6;
+>> poly = sym2poly(sym)
+
+poly = 1×4
+     1     0     2     6
+
+>> symagain = poly2sym(poly)
+ 
+symagain =
+ 
+x^3 + 2*x + 6
+ 
+>> symagain = poly2sym(poly)
