@@ -1,0 +1,201 @@
+>> % Soal NO.2
+>> % Menentukan transformasi Laplace dari fungsi waktu
+>> syms t
+
+>> 'a'
+
+ans =
+
+    'a'
+
+>> f=heaviside(t+9)
+ 
+f =
+ 
+heaviside(t + 9)
+ 
+>> pretty(f)
+heaviside(t + 9)
+
+>> F=laplace(f)
+ 
+F =
+ 
+1/s
+ 
+>> pretty(F)
+1
+-
+s
+
+>> 'b'
+
+ans =
+
+    'b'
+
+>> f=exp(5*t)
+ 
+f =
+ 
+exp(5*t)
+ 
+>> pretty(f)
+exp(5 t)
+
+>> F=laplace(f)
+ 
+F =
+ 
+1/(s - 5)
+ 
+>> pretty(F)
+  1
+-----
+s - 5
+
+>> 
+>> 
+>> 'c'
+
+ans =
+
+    'c'
+
+>> f=5*t+7
+ 
+f =
+ 
+5*t + 7
+ 
+>> pretty(f)
+5 t + 7
+
+>> 
+>> F=laplace(f)
+ 
+F =
+ 
+(5*((7*s)/5 + 1))/s^2
+ 
+>> pretty(F)
+/ 7 s     \
+| --- + 1 | 5
+\  5      /
+-------------
+       2
+      s
+
+>> 'd'
+
+ans =
+
+    'd'
+
+>> f=5*heaviside(t)+8*exp(7*t)-12*exp(-8*t)
+ 
+f =
+ 
+8*exp(7*t) - 12*exp(-8*t) + 5*heaviside(t)
+ 
+>> pretty(f)
+exp(7 t) 8 - exp(-8 t) 12 + 5 heaviside(t)
+
+>> F=laplace(f)
+ 
+F =
+ 
+8/(s - 7) - 12/(s + 8) + 5/s
+ 
+>> pretty(F)
+  8       12    5
+----- - ----- + -
+s - 7   s + 8   s
+
+>> 'e'
+
+ans =
+
+    'e'
+
+>> 
+f=exp(-t)+9*t^3-7*t^(-2)+8
+ 
+f =
+ 
+exp(-t) - 7/t^2 + 9*t^3 + 8
+ 
+>> pretty(f)
+           7      3
+exp(-t) - -- + 9 t  + 8
+           2
+          t
+
+>> F=laplace(f)
+ 
+F =
+ 
+1/(s + 1) + 8/s + 54/s^4 - 7*laplace(1/t^2, t, s)
+ 
+>> pretty(F)
+  1     8   54            /  1       \
+----- + - + -- - 7 laplace| --, t, s |
+s + 1   s    4            |  2       |
+            s             \ t        /
+
+>> 'f'
+
+ans =
+
+    'f'
+
+>> f=7*t^4+5*t^2-exp(-7*t)
+ 
+f =
+ 
+5*t^2 - exp(-7*t) + 7*t^4
+ 
+>> pretty(f)
+   2                  4
+5 t  - exp(-7 t) + 7 t
+
+>> F=laplace(f)
+ 
+F =
+ 
+10/s^3 - 1/(s + 7) + 168/s^5
+ 
+>> pretty(F)
+10     1     168
+-- - ----- + ---
+ 3   s + 7     5
+s             s
+
+>> 'g'
+
+
+ans =
+
+    'g'
+
+>> f=9*heaviside(t)+5*exp(-3*t)
+ 
+f =
+ 
+5*exp(-3*t) + 9*heaviside(t)
+ 
+>> pretty(f)
+exp(-3 t) 5 + 9 heaviside(t)
+
+>> F=laplace(f)
+ 
+F =
+ 
+5/(s + 3) + 9/s
+ 
+>> pretty(F)
+  5     9
+----- + -
+s + 3   s
+
+>> 
