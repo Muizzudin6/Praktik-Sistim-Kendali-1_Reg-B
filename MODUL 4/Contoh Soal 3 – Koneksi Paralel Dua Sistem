@@ -1,0 +1,33 @@
+>> % Fungsi transfer sistem 1
+>> num1 = [2];
+>> den1 = [1 3];
+>> % Fungsi transfer sistem 2
+>> num2 = [1 1];
+>> den2 = [1 3 2];
+>> % Menghitung koneksi paralel
+>> [num, den] = parallel(num1, den1, num2, den2);
+>> % Menampilkan koefisien
+>> disp('Pembilang:');
+Pembilang:
+>> disp(num);
+     0     3    10     7
+
+>> disp('Penyebut:');
+Penyebut:
+>> disp(den);
+     1     6    11     6
+
+>> % Membentuk fungsi transfer
+>> sys = tf(num, den);
+>> % Menampilkan hasil
+>> sys
+
+sys = 
+
+     3 s^2 + 10 s + 7
+  ----------------------
+  s^3 + 6 s^2 + 11 s + 6
+ 
+Continuous-time transfer function.
+Model Properties
+>> 
