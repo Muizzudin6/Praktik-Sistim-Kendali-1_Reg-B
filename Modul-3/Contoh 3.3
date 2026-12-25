@@ -1,0 +1,39 @@
+>> % Fungsi transfer polynomial
+>> num = [6 42 60];
+>> den = [1 8 19 12];
+>> G = tf(num,den);
+>> % Konversi ke Zero-Pole-Gain
+>> [z,p,k] = tf2zp(num,den);
+>> disp('Zero:')
+Zero:
+>> disp(z)
+    -5
+    -2
+
+>> disp('Pole:')
+Pole:
+>> disp(p)
+   -4.0000
+   -3.0000
+   -1.0000
+
+>> disp('Gain:')
+Gain:
+>> disp(k)
+     6
+
+>> % Membuat model ZPK
+>> Gzpk = zpk(z,p,k);
+>> disp('Fungsi Transfer ZPK:')
+Fungsi Transfer ZPK:
+>> Gzpk
+
+Gzpk = 
+
+    6 (s+5) (s+2)
+  -----------------
+  (s+4) (s+3) (s+1)
+ 
+Continuous-time zero/pole/gain model.
+Model Properties
+>> 
